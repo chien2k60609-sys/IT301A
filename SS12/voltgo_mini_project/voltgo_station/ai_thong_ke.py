@@ -33,10 +33,10 @@ def ai_dem_luot(ds_bien_so):
 
 def bo_phien_xong(ds_phien):
     """Bản sửa của ai_bo_phien_xong: đúng yêu cầu, O(n), không sửa ds_phien."""
-    ket_qua = []
-    i = 0
-    while i < len(ds_phien):
-        if ds_phien[i]["trang_thai"] != "xong":
-            ket_qua.append(ds_phien[i])
-        i += 1
-    return ket_qua
+    ket_qua = []                                        # tạo danh sách mới để không làm thay đổi ds_phien đầu vào
+    i = 0                                               # khởi tạo chỉ số duyệt từ phần tử đầu tiên
+    while i < len(ds_phien):                            # duyệt qua từng phần tử đúng một lượt O(n)
+        if ds_phien[i]["trang_thai"] != "xong":         # chỉ giữ lại các phiên có trạng thái khác "xong"
+            ket_qua.append(ds_phien[i])                 # thêm phiên chưa xong vào danh sách kết quả theo đúng thứ tự
+        i += 1                                          # tăng chỉ số sang phần tử kế tiếp
+    return ket_qua                                      # trả về danh sách mới đã lọc xong

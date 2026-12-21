@@ -4,34 +4,32 @@ def shift_cost(op, n, i=None):
     # op: "append", "pop_end" (pop()), "pop" (pop(i)), "insert" (insert(i, x)).
     # i âm tính từ cuối. pop với i ngoài -n đến n - 1: ValueError("chỉ số không hợp lệ").
     # insert với i vượt khỏi khoảng thì kẹp vào 0 hoặc n như list.insert.
-    if op in ("append", "pop_end"):
-        return 0
-    if op == "pop":
-        if i is None or not -n <= i < n:
-            raise ValueError("chỉ số không hợp lệ")
-        if i < 0:
-            i += n
-        return n - i - 1
-    if op == "insert":
-        if i is None:
-            raise ValueError("chỉ số không hợp lệ")
-        if i < 0:
-            i += n
-        if i < 0:
-            i = 0
-        elif i > n:
-            i = n
-        return n - i
-    raise ValueError("thao tác không hỗ trợ")
+    match op:
+        case "append" | "pop_end":
+            return 0
+        case "pop":
+            if i is None or not (-n <= i < n):
+                raise ValueError("chỉ số không hợp lệ")
+            idx = i + n if i < 0 else i
+            return n - 1 - idx
+        case "insert":
+            if i is None:
+                raise ValueError("chỉ số không hợp lệ")
+            idx = i + n if i < 0 else i
+            idx = max(0, min(n, idx))
+            return n - idx
+        case _:
+            raise ValueError("thao tác không hỗ trợ")
 
 
 def queue_cost(n, k):
     # Tổng số tham chiếu phải dịch khi phục vụ k người đầu hàng bằng k lần pop(0), hàng ban đầu n người.
-    served = min(k, n)
-    if served <= 0:
+    count = min(k, n)
+    if count <= 0:
         return 0
-    # Cấp số cộng: (n - 1) + (n - 2) + ... + (n - served)
-    return served * (2 * n - 1 - served) // 2
+    first = n - 1
+    last = n - count
+    return count * (first + last) // 2
 
 
 if __name__ == "__main__":

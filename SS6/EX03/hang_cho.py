@@ -11,20 +11,22 @@ class RideQueue:
         self._items.append(code)
 
     def serve(self):
-        if not self._items:
+        if len(self._items) == 0:
             return None
         return self._items.pop(0)
 
     def position(self, code):
-        if code not in self._items:
-            return None
-        return self._items.index(code) + 1
+        for idx, item in enumerate(self._items):
+            if item == code:
+                return idx + 1
+        return None
 
     def cancel(self, code):
-        if code not in self._items:
-            return False
-        self._items.remove(code)
-        return True
+        for idx, item in enumerate(self._items):
+            if item == code:
+                self._items.pop(idx)
+                return True
+        return False
 
     def size(self):
         return len(self._items)
